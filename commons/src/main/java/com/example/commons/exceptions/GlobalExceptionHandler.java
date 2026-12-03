@@ -1,6 +1,8 @@
 package com.example.commons.exceptions;
 
 import com.example.commons.dtos.ErrorResponse;
+import com.example.commons.exceptions.api.ApiException;
+import com.example.commons.exceptions.auth0.Auth0IntegrationException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -37,6 +39,17 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(Auth0IntegrationException.class)
+    public ResponseEntity<ErrorResponse> handleAuth0IntegrationException(Auth0IntegrationException exception, HttpServletRequest request) {
+        log.error("{}: {}. Cause: {}", exception.getClass().getSimpleName(), exception.getMessage(), exception.getCause().getMessage());
+
+        return buildResponse(
+            exception.getHttpStatus(),
+            exception.getHttpStatus().value() >= 500 ? exception.getMessage() : exception.getCause().getMessage(),
+            request.getRequestURI()
+        );
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleMethodArgumentNotValidException(
         MethodArgumentNotValidException exception,
@@ -65,7 +78,7 @@ public class GlobalExceptionHandler {
         log.error("{}: {}", exception.getClass().getCanonicalName(), exception.getMessage());
 
         Map<String, String> validationErrors = new HashMap<>();
-        exception.getAllValidationResults().forEach(
+        exception.getParameterValidationResults().forEach(
             fieldError -> validationErrors.put(Objects.requireNonNull(fieldError.getArgument()).toString(), fieldError.getResolvableErrors().getFirst().getDefaultMessage())
         );
 

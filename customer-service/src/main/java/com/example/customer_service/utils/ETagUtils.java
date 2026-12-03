@@ -1,7 +1,7 @@
 package com.example.customer_service.utils;
 
-import com.example.commons.exceptions.InvalidArgumentException;
-import com.example.commons.exceptions.MissingRequiredArgumentException;
+import com.example.commons.exceptions.api.InvalidArgumentException;
+import com.example.commons.exceptions.api.MissingRequiredArgumentException;
 import org.springframework.http.HttpHeaders;
 
 public final class ETagUtils {

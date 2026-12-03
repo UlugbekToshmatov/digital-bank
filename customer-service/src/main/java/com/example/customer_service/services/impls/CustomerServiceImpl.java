@@ -1,6 +1,6 @@
 package com.example.customer_service.services.impls;
 
-import com.example.commons.exceptions.*;
+import com.example.commons.exceptions.api.*;
 import com.example.customer_service.dtos.*;
 import com.example.customer_service.entities.Customer;
 import com.example.customer_service.enums.KycStatus;

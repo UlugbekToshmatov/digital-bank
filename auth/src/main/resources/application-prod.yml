@@ -1,0 +1,32 @@
+server:
+  port: ${SERVER_PORT:8091}
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI}
+
+  jackson:
+    serialization:
+      INDENT_OUTPUT: false
+
+cors:
+  allowed-origins: "*"
+  allowed-methods: "GET,POST"
+
+consent:
+  service:
+    url: ${CONSENT_SERVICE_URL}
+
+auth0:
+  domain: ${AUTH0_DOMAIN}
+  audience: ${AUTH0_AUDIENCE}
+  mgmt:
+    client-id: ${AUTH0_MGMT_CLIENT_ID}
+    client-secret: ${AUTH0_MGMT_CLIENT_SECRET}
+    audience: ${AUTH0_LOGIN_AUDIENCE}
+    role-id: ${AUTH0_CUSTOMER_ROLE_ID}
+    loginClientId: ${AUTH0_LOGIN_CLIENT_ID}
+    loginClientSecret: ${AUTH0_LOGIN_CLIENT_SECRET}

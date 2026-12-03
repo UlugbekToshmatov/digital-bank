@@ -1,4 +1,4 @@
-package com.example.commons.exceptions;
+package com.example.commons.exceptions.api;
 
 import org.springframework.http.HttpStatus;
 

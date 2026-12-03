@@ -1,0 +1,29 @@
+server:
+  port: 8090
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://dev-efmu1iqg8wguw3ha.eu.auth0.com/
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/digital_bank
+    username: postgres
+    password: root123
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+
+auth:
+  service:
+    url: http://localhost:8091
+
+auth0:
+  audience: https://mockbank/api

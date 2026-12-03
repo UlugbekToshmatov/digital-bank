@@ -1,7 +1,7 @@
 package com.example.customer_service.utils;
 
-import com.example.commons.exceptions.EmailAlreadyUsedException;
-import com.example.commons.exceptions.IdempotencyKeyReuseException;
+import com.example.commons.exceptions.api.EmailAlreadyUsedException;
+import com.example.commons.exceptions.api.IdempotencyKeyReuseException;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
 

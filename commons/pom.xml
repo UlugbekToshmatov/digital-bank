@@ -21,7 +21,7 @@
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 
-		<!-- To handle DataIntegrityViolationException, add the following dependency -->
+		<!-- To handle DataIntegrityViolationException, add spring data jpa -->
 		<dependency>
 			<groupId>org.springframework.data</groupId>
 			<artifactId>spring-data-jpa</artifactId>
@@ -34,4 +34,17 @@
 		</dependency>
 	</dependencies>
 
+	<!-- This tells Maven not to execute Spring Boot repackaging for this module.
+    So, this module is packaged as a regular JAR, not an executable Spring Boot JAR. -->
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 </project>

@@ -18,7 +18,7 @@ public class Auth0Controller {
 
 
     @PostMapping("")
-    @PreAuthorize("hasAuthority('SCOPE_fdx:users.write')")
+    @PreAuthorize("hasAuthority('SCOPE_admin:users.write')")
     public ResponseEntity<Map<String, Object>> createUser(@RequestBody @Valid UserRegistrationRequest request) {
         Map<String, Object> newUser = authService.createUser(request);
 

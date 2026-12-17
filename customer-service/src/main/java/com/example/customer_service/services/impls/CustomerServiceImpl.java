@@ -1,6 +1,8 @@
 package com.example.customer_service.services.impls;
 
 import com.example.commons.exceptions.api.*;
+import com.example.customer_service.clients.AuthClient;
+import com.example.customer_service.clients.dto.CreateAuthUserRequest;
 import com.example.customer_service.dtos.*;
 import com.example.customer_service.entities.Customer;
 import com.example.customer_service.enums.KycStatus;
@@ -11,6 +13,7 @@ import com.example.customer_service.utils.ConstraintViolationTranslator;
 import com.example.customer_service.utils.FingerprintGenerator;
 import com.example.customer_service.utils.RequestTrimmer;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
@@ -24,6 +27,10 @@ public class CustomerServiceImpl implements CustomerService {
     private final CustomerRepository customerRepository;
     private final CustomerCreationService creationService;
     private final CustomerLookupService lookupService;
+    private final AuthClient authClient;
+
+    @Value("${auth0.user.password}")
+    private String password;
 
     // Important: this orchestrator method must not have an active transaction surrounding the entire operation in
     // order to create fresh transactions for create and lookup transactions independently/separately.
@@ -90,7 +97,6 @@ public class CustomerServiceImpl implements CustomerService {
             case VERIFIED -> {
                 customer.setKycStatus(kycStatus);
                 customer.setActive(Boolean.TRUE);
-                // Create login credentials for this customer using Outbox pattern
             }
             case REJECTED -> {
                 customer.setKycStatus(kycStatus);
@@ -103,6 +109,12 @@ public class CustomerServiceImpl implements CustomerService {
             customerRepository.flush();
         } catch (OptimisticLockingFailureException e) {
             throw new ConcurrentUpdateException();
+        }
+
+        if (customer.getKycStatus() == KycStatus.VERIFIED) {
+            // Todo: Create login credentials for this customer using Outbox pattern.
+            // Do not call an external API from within a transaction.
+            authClient.createUser(new CreateAuthUserRequest(customer.getEmail(), password, externalId));
         }
 
         return CustomerMapper.toStatusUpdateResponse(customer);
@@ -137,6 +149,8 @@ public class CustomerServiceImpl implements CustomerService {
             // checks, that violation exception should also be thrown anyway.
             throw ConstraintViolationTranslator.translate(e, request.getEmail());
         }
+
+        // Todo: Send email update request to Auth0 also using Outbox pattern if email changes
 
         return CustomerMapper.toResponse(customer);
     }

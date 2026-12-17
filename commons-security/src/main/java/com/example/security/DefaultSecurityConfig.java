@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -71,10 +72,18 @@ public class DefaultSecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Public endpoints — no JWT required
                 .requestMatchers(
+                    HttpMethod.GET,
                     "/actuator/health",       // Health check for monitoring
                     "/api/v1/health",         // API-specific health endpoint
-                    "/.well-known/jwks.json", // JWKS public key endpoint (used by Auth0)
-                    "/api/v1/customers",      // Public endpoint to register new customers
+                    "/.well-known/jwks.json"  // JWKS public key endpoint (used by Auth0)
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/v1/customers"     // Public endpoint to register new customers
+                ).permitAll()
+
+                .requestMatchers(
                     "/api/v1/auth/test/**"    // Endpoints to test security
                 ).permitAll()
 

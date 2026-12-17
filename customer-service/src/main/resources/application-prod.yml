@@ -42,3 +42,7 @@ resilience4j.circuitbreaker:
 auth:
   service:
     url: ${AUTH_SERVICE_URL}
+
+auth0:
+  user:
+    password: ${AUTH0_USER_PASSWORD}
